@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --background: #f5f6f1;
+  --foreground: #17211d;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(47, 125, 107, 0.08), transparent 28rem),
+    linear-gradient(180deg, #f7f8f4 0%, #eef2ef 100%);
+  color: var(--foreground);
+  font-family:
+    "Inter", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui,
+    sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-black/10 bg-paper/90 shadow-soft;
+  }
+
+  .field {
+    @apply grid gap-1.5 text-sm font-semibold text-ink;
+  }
+
+  .input {
+    @apply min-h-11 rounded-lg border border-black/10 bg-white px-3 text-sm font-normal text-ink outline-none transition focus:border-garden focus:ring-4 focus:ring-garden/10;
+  }
+
+  .textarea {
+    @apply min-h-28 rounded-lg border border-black/10 bg-white px-3 py-2 text-sm font-normal leading-6 text-ink outline-none transition focus:border-garden focus:ring-4 focus:ring-garden/10;
+  }
+
+  .primary-button {
+    @apply min-h-11 rounded-lg bg-ink px-4 text-sm font-bold text-white transition hover:bg-ink/90;
+  }
+
+  .ghost-button {
+    @apply min-h-11 rounded-lg border border-black/10 bg-white/80 px-4 text-sm font-bold text-ink transition hover:border-garden/40 hover:bg-white;
+  }
+
+  .danger-button {
+    @apply min-h-10 rounded-lg border border-red-200 bg-red-50 px-3 text-sm font-bold text-red-700 transition hover:bg-red-100;
+  }
+
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.12em] text-muted;
+  }
+
+  .metric-card {
+    @apply rounded-xl border border-black/10 bg-white/75 p-4;
+  }
+}
